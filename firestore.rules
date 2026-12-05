@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ADMIN_UID 를 본인의 사용자 ID로 바꾸세요.
+    function admin() { return request.auth != null && request.auth.uid == 'ADMIN_UID'; }
+    function me(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /uploads/{uid} {
+      allow read: if true;
+      allow write: if me(uid) || admin();
+      match /code/{game}/parts/{i} {
+        allow read: if true;
+        // 승인된 게임의 코드는 바꿀 수 없습니다.
+        allow create, update: if me(uid)
+          && !exists(/databases/$(database)/documents/approved/$(uid + '~' + game))
+          && request.resource.data.s is string
+          && request.resource.data.s.size() <= 50000
+          && i in ['0','1','2','3','4','5','6','7','8','9','10','11'];
+        allow delete: if me(uid) || admin();
+      }
+    }
+    match /approved/{id} {
+      allow read: if true;
+      allow create, update: if admin();
+      allow delete: if admin() || (request.auth != null && id.split('~')[0] == request.auth.uid);
+    }
+    match /players/{uid} {
+      allow read: if true;
+      allow create, update: if me(uid);
+      allow delete: if me(uid) || admin();
+    }
+    match /reports/{id} {
+      allow create: if request.auth != null && id.split('_')[0] == request.auth.uid;
+      allow read, delete: if admin();
+    }
+  }
+}

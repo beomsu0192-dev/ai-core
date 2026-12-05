@@ -1,0 +1,437 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI CORE - PLAY</title><meta name="description" content="AI CORE - PLAY: AI로 만든 게임을 플레이하고 평가하는 게임 스토어"><meta name="theme-color" content="#0b1020"><meta property="og:title" content="AI CORE - PLAY"><meta property="og:description" content="AI로 만든 게임을 바로 플레이하고 평가하세요"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYWNnIiB4MT0iMCIgeTE9IjEiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNWIzZGY1Ii8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiMzZjdjZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZmUwZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYwIiByeD0iMTciIGZpbGw9InVybCgjYWNnKSIvPgo8cGF0aCBkPSJNMTEgNDcgMjMgMThoNGwxMiAyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMiAzNS41djEwbDguNTAwLTV6IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik00OSAzMy41djEzLjUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI1LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNDkgOXExLjYgOC40MDAgMTAgMTAtOC40MDAgMS42MDAtMTAgMTAtMS42MDAtOC40MDAtMTAtMTAgOC40MDAtMS42MDAgMTAtMTB6IiBmaWxsPSIjZmZmIi8+PC9zdmc+"><style>html{background:#0b1020}body{margin:0;min-height:100vh}[hidden]{display:none!important}</style></head><body>
+<title>AI CORE - PLAY</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=JetBrains+Mono:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* layout: app bar, featured banner, genre sidebar + card grid; detail = player + rating panel */
+:root{color-scheme:dark;--bg:#0b1020;--card:#121a30;--fg:#e6edff;--mute:#8f9cc0;--line:#26335a;--accent:#35d6ff;--accent2:#8b6cff;--on:#04121c;--star:#ffc857;--bar:#0e152a;--barfg:#fff;--barmute:#9aa8cc;
+--disp:'Orbitron','IBM Plex Sans KR',sans-serif;--body:'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;--mono:'JetBrains Mono','IBM Plex Sans KR',monospace;
+--cut:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);--cut-s:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1160px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;background:var(--bar);color:var(--barfg);margin-top:12px;padding:12px 18px;border-radius:12px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px/1 var(--disp);letter-spacing:.04em;color:var(--barfg);text-decoration:none}
+.logo svg{width:28px;height:28px}.logo span{color:var(--barmute);font-weight:500}
+nav{display:flex;gap:2px}
+nav a{padding:6px 12px;border-radius:8px;color:var(--barmute);text-decoration:none;font-weight:500;font-size:14px}
+nav a:hover{color:var(--barfg)}nav a[aria-current]{color:var(--barfg);background:#ffffff1a}
+h1,h2{font-family:var(--disp);font-weight:700;line-height:1.3;letter-spacing:-.01em;margin:28px 0 12px;text-wrap:balance}
+h1{font-size:28px}h2{font-size:18px}
+p{margin:6px 0}.mute{color:var(--mute);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button,.btn{font:500 14px var(--body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed="true"],button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:14px var(--body);width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.art{display:block;width:100%;aspect-ratio:16/9}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.hero .art{height:100%;min-height:0;aspect-ratio:auto;max-height:300px}@media(max-width:760px){.hero .art{height:180px}}.hero>div{padding:24px 28px;align-self:center}.hero h1{margin:6px 0 8px;font-size:30px}.hero .btn{margin-top:12px}
+.tag{font-size:12px;font-weight:700;color:var(--accent)}
+.store{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-top:24px}
+.side{display:flex;flex-direction:column;gap:2px;align-self:start}.side h2{margin:0 0 8px}
+.side button{display:flex;justify-content:space-between;gap:10px;border-color:transparent;background:none;text-align:left}
+.side button:hover{background:var(--card)}.side button[aria-pressed="true"]{background:var(--accent)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tools input{flex:2 1 200px;width:auto}.tools select{flex:0 1 150px;width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-top:16px}
+.cart{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;color:var(--fg);text-decoration:none;transition:border-color .15s,transform .15s}
+.cart:hover{border-color:var(--accent);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){.cart{transition:none}.cart:hover{transform:none}}
+.cart>div{padding:12px 14px}.cart b{display:block;font-size:15px;overflow-wrap:anywhere}
+.cart p{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;margin:10px 0 0}
+.score{color:var(--star);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+ol.rank{list-style:none;padding:4px 16px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+ol.rank li+li{border-top:1px solid var(--line)}
+ol.rank a{display:grid;grid-template-columns:32px 96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;color:var(--fg);text-decoration:none}
+ol.rank .art{border-radius:6px}.no{font:700 20px var(--disp);text-align:center;font-variant-numeric:tabular-nums}
+.detail{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;align-self:start}.panel h2{margin-top:20px}
+@media(max-width:760px){.detail,.hero,.store{grid-template-columns:minmax(0,1fr)}.side{flex-direction:row;flex-wrap:wrap}.side h2{display:none}.side button{border-color:var(--line);background:var(--card)}.hero>div{padding:18px}}
+.stage{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#10111f;height:520px;display:grid;place-items:center}
+.stage iframe{width:100%;height:100%;border:0;background:#10111f}
+.bar{display:grid;grid-template-columns:56px 1fr 36px;gap:8px;align-items:center;font-size:13px}
+.bar i{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar s{display:block;height:100%;background:var(--star)}
+.rate{display:flex;justify-content:space-between;align-items:center}
+.rate button{border:0;background:none;padding:2px 3px;font-size:20px;color:var(--mute);opacity:.45}.rate button.lit{opacity:1}.rate button.lit{color:var(--star)}
+.review{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+form.up{display:grid;gap:14px;max-width:600px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}form.up label{font-weight:500;display:grid;gap:4px}
+.note{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin-top:12px;font-size:13px;color:var(--mute)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--bar);color:var(--barfg);padding:10px 16px;border-radius:8px;max-width:90vw;z-index:20}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:14px}
+/* 디지털 HUD 레이어 */
+body{min-height:100%;background:var(--bg) radial-gradient(900px 480px at 12% -5%,#35d6ff1f,transparent 70%),var(--bg);background:radial-gradient(900px 480px at 12% -5%,#35d6ff1f,transparent 70%),radial-gradient(800px 500px at 95% 8%,#8b6cff26,transparent 70%),linear-gradient(#8fa8ff0d 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,#8fa8ff0d 1px,transparent 1px) 0 0/40px 100%,var(--bg)}
+header{position:relative;border:1px solid var(--line);border-radius:0;clip-path:var(--cut)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2),transparent)}
+.logo{font-weight:800;letter-spacing:.1em;font-size:18px}.logo b{font-weight:800}.logo span{color:var(--accent);font-weight:600}
+.logo svg{filter:drop-shadow(0 0 6px #35d6ff99)}
+nav a{border-radius:0;clip-path:var(--cut-s)}nav a[aria-current]{background:#35d6ff22;color:var(--accent)}
+h1,h2{letter-spacing:.01em}
+h2::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--accent);transform:rotate(45deg)}
+button,.btn,input,select,textarea,.note,#toast{border-radius:0}
+button,.btn{clip-path:var(--cut-s)}
+button.primary,.btn.primary{background:linear-gradient(100deg,var(--accent),#7aa2ff);border-color:transparent;font-weight:700}
+button.primary:hover,.btn.primary:hover{filter:brightness(1.12)}
+button:focus-visible,.btn:focus-visible,nav a:focus-visible,.cart:focus-visible{outline-offset:-3px;outline:2px solid #fff}
+input,select,textarea{background:#0e1529}input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+.hero,.cart,.panel,form.up,ol.rank,.stage{border-radius:0;clip-path:var(--cut)}
+.hero{position:relative;border-color:#35d6ff66;background:linear-gradient(135deg,#17223f,#121a30 60%,#1d1842)}
+.hero .art{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 4px)}
+.hero h1{font-size:34px;text-shadow:0 0 24px #35d6ff66}
+.tag{font-family:var(--mono);letter-spacing:.12em}
+.tag::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.side button:hover{background:#35d6ff14}.side button[aria-pressed="true"]{background:linear-gradient(90deg,#35d6ff33,#8b6cff22);border-color:transparent;color:var(--accent);box-shadow:inset 3px 0 var(--accent)}
+.side button span+span{font-family:var(--mono)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--on)}
+.cart{position:relative;background:linear-gradient(180deg,var(--card),#0f1629)}
+.cart:hover{border-color:var(--accent);box-shadow:inset 0 0 22px #35d6ff40}
+.cart .art{transition:filter .15s}.cart:hover .art{filter:brightness(1.18) saturate(1.2)}
+.art{border-bottom:1px solid var(--line)}
+.score,.no,.bar span:last-child{font-family:var(--mono)}
+.no{color:var(--accent);font-weight:700}
+.bar i{border-radius:0}.bar s{background:linear-gradient(90deg,var(--accent2),var(--accent))}
+.stage{border-color:#35d6ff66;background:#070b17}
+.rate button{clip-path:none}.rate button.lit{text-shadow:0 0 10px #ffc85799}
+#toast{border:1px solid var(--accent)}
+footer{border-color:var(--line)}
+@media(max-width:760px){.hero .art{-webkit-mask-image:none;mask-image:none}.hero h1{font-size:26px}.logo{font-size:15px}}
+.logo svg{width:40px;height:40px}
+.player{display:flex;flex-direction:column;gap:8px}
+.player .controls{display:flex;justify-content:flex-end}
+.player:fullscreen,.player.max{background:#050814;padding:8px;gap:8px}
+.player.max{position:fixed;inset:0;z-index:15;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+.player:fullscreen .stage,.player.max .stage{flex:1;min-height:0;height:auto;clip-path:none}
+.stage>iframe{min-height:0}
+.making{margin-top:16px}.making h3{font-size:14px;margin:12px 0 6px}
+.making pre{margin:0 0 8px;padding:12px 14px;background:#0e1529;border:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font:13px/1.6 var(--body)}
+.memo{white-space:pre-wrap;overflow-wrap:anywhere}
+.cart .open{display:inline-block;margin-top:6px;padding:0 8px;border:1px solid var(--accent);color:var(--accent);font-size:11px}
+#account{margin-left:auto}
+</style>
+<div class="wrap">
+<header><a class="logo" href="#home" aria-label="AI CORE - PLAY 홈"><svg aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="acg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5b3df5"/><stop offset=".55" stop-color="#3f7cff"/><stop offset="1" stop-color="#2fe0ff"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#acg)"/><path d="M11 47 23 18h4l12 29" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 35.5v10l8.500-5z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M49 33.5v13.5" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><path d="M49 9q1.6 8.400 10 10-8.400 1.600-10 10-1.600-8.400-10-10 8.400-1.600 10-10z" fill="#fff"/></svg><b>AI CORE <span>- PLAY</span></b></a>
+<nav><a href="#home">스토어</a><a href="#rank">랭킹</a><a href="#upload">게임 올리기</a></nav><div id="account"></div></header>
+<div id="notice"></div>
+<main id="main"></main>
+<footer class="mute">AI CORE - PLAY · AI로 만든 게임을 플레이하고 평가하는 곳</footer>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script>
+/* 기본 게임: 각 함수가 iframe 안에서 그대로 실행된다 */
+const BASE_CSS='html,body{margin:0;height:100%;background:#10111f;color:#eef;font:15px sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;user-select:none;text-align:center}canvas{max-width:96vw;max-height:78vh;background:#191b33;border-radius:8px;touch-action:none}button{font:16px sans-serif;padding:10px 16px;border:0;border-radius:6px;background:#9d8cff;color:#10111f;cursor:pointer}';
+function gDodge(){
+ document.body.innerHTML='<div>← → 키 또는 드래그로 별똥별 피하기</div><canvas width=360 height=440></canvas>';
+ const c=document.querySelector('canvas'),x=c.getContext('2d');let p,r,t,over,k={},best=0;
+ function reset(){p=180;r=[];t=0;over=false}reset();
+ onkeydown=e=>{k[e.key]=1;if(over&&e.key===' ')reset();e.preventDefault()};onkeyup=e=>k[e.key]=0;
+ const mv=e=>{const b=c.getBoundingClientRect();p=(e.clientX-b.left)*360/b.width};
+ c.onpointermove=mv;c.onpointerdown=e=>{if(over)reset();mv(e)};
+ (function loop(){if(!over){t++;if(k.ArrowLeft)p-=5;if(k.ArrowRight)p+=5;p=Math.max(10,Math.min(350,p));
+  if(t%Math.max(6,24-(t/200|0))===0)r.push({x:Math.random()*360,y:-10,v:2+Math.random()*3+t/900});
+  r.forEach(o=>{o.y+=o.v;if(Math.hypot(o.x-p,o.y-410)<17){over=true;best=Math.max(best,t/60|0)}});r=r.filter(o=>o.y<460)}
+  x.clearRect(0,0,360,440);x.fillStyle='#ffc247';r.forEach(o=>{x.beginPath();x.arc(o.x,o.y,8,0,7);x.fill()});
+  x.fillStyle='#7ee0d0';x.fillRect(p-10,400,20,20);x.fillStyle='#fff';x.font='16px sans-serif';x.fillText('생존 '+(t/60|0)+'초  최고 '+best+'초',10,22);
+  if(over){x.fillText('충돌! 스페이스 또는 터치로 다시',70,220)}requestAnimationFrame(loop)})();
+}
+function gBrick(){
+ document.body.innerHTML='<div>마우스·터치·← → 로 패들 이동, 클릭하면 시작</div><canvas width=360 height=440></canvas>';
+ const c=document.querySelector('canvas'),x=c.getContext('2d');let p,b,bs,s,life,run,msg,k={};
+ function ball(){b={x:180,y:390,vx:2.5,vy:-3.5};run=false}
+ function reset(){p=180;s=0;life=3;msg='';bs=[];for(let i=0;i<6;i++)for(let j=0;j<8;j++)bs.push({x:6+j*44,y:40+i*18,h:i*45});ball()}reset();
+ const mv=e=>{const r=c.getBoundingClientRect();p=(e.clientX-r.left)*360/r.width};c.onpointermove=mv;
+ c.onpointerdown=e=>{if(msg)reset();else run=true;mv(e)};
+ onkeydown=e=>{k[e.key]=1;if(e.key===' '){msg?reset():run=true}e.preventDefault()};onkeyup=e=>k[e.key]=0;
+ (function loop(){if(k.ArrowLeft)p-=6;if(k.ArrowRight)p+=6;p=Math.max(35,Math.min(325,p));
+  if(run&&!msg){b.x+=b.vx;b.y+=b.vy;if(b.x<6){b.vx=Math.abs(b.vx)}if(b.x>354){b.vx=-Math.abs(b.vx)}if(b.y<6)b.vy=Math.abs(b.vy);
+   if(b.vy>0&&b.y>404&&b.y<416&&Math.abs(b.x-p)<40){b.vy=-Math.abs(b.vy);b.vx=(b.x-p)/9}
+   const i=bs.findIndex(q=>b.x>q.x&&b.x<q.x+40&&b.y>q.y&&b.y<q.y+14);if(i>=0){bs.splice(i,1);b.vy*=-1;s+=10;if(!bs.length)msg='클리어!'}
+   if(b.y>450){life--;if(life)ball();else msg='게임 오버'}}else if(!run){b.x=p}
+  x.clearRect(0,0,360,440);bs.forEach(q=>{x.fillStyle='hsl('+q.h+',75%,62%)';x.fillRect(q.x,q.y,40,14)});
+  x.fillStyle='#eef';x.fillRect(p-35,410,70,9);x.beginPath();x.arc(b.x,b.y,6,0,7);x.fill();x.font='15px sans-serif';x.fillText('점수 '+s+'  목숨 '+life,10,22);
+  if(msg)x.fillText(msg+' 클릭해서 다시',110,240);requestAnimationFrame(loop)})();
+}
+function g2048(){
+ document.body.innerHTML='<div id=s></div><div id=g style="display:grid;grid-template-columns:repeat(4,70px);gap:6px;touch-action:none"></div><div>방향키 또는 밀기</div><button id=r>새 게임</button>';
+ const g=document.getElementById('g'),sc=document.getElementById('s');let a,score;
+ function add(){const e=a.map((v,i)=>v?-1:i).filter(i=>i>=0);if(e.length)a[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}
+ function draw(){g.innerHTML='';a.forEach(v=>{const d=document.createElement('div');d.textContent=v||'';d.style.cssText='height:70px;display:grid;place-items:center;border-radius:6px;font-weight:700;font-size:22px;background:'+(v?'hsl('+(Math.log2(v)*32)+',65%,40%)':'#262947');g.appendChild(d)});
+  const can=a.some((v,i)=>!v||(i%4<3&&v===a[i+1])||v===a[i+4]);sc.textContent='점수 '+score+(a.includes(2048)?' · 2048 달성!':'')+(can?'':' · 게임 오버')}
+ function move(d){let changed=false;for(let n=0;n<4;n++){const id=[0,1,2,3].map(m=>d===0?n*4+m:d===1?n*4+3-m:d===2?m*4+n:(3-m)*4+n);
+   let v=id.map(i=>a[i]).filter(Boolean);for(let i=0;i<v.length-1;i++)if(v[i]===v[i+1]){v[i]*=2;score+=v[i];v.splice(i+1,1)}
+   id.forEach((i,m)=>{const nv=v[m]||0;if(a[i]!==nv)changed=true;a[i]=nv})}if(changed){add();draw()}}
+ function reset(){a=Array(16).fill(0);score=0;add();add();draw()}
+ onkeydown=e=>{const d={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3}[e.key];if(d!==undefined){e.preventDefault();move(d)}};
+ let s0;g.onpointerdown=e=>s0=[e.clientX,e.clientY];onpointerup=e=>{if(!s0)return;const dx=e.clientX-s0[0],dy=e.clientY-s0[1];s0=0;if(Math.max(Math.abs(dx),Math.abs(dy))>24)move(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3))};
+ document.getElementById('r').onclick=reset;reset();
+}
+function gTactic(){
+ document.body.innerHTML='<div id=m></div><div id=g style="display:grid;grid-template-columns:repeat(9,34px);gap:2px"></div><button id=r>새 게임</button>';
+ const g=document.getElementById('g'),m=document.getElementById('m');let a,end;
+ const D=[[1,0],[0,1],[1,1],[1,-1]];
+ function run(i,w,dx,dy){let x=i%9,y=i/9|0,n=0;for(;;){x+=dx;y+=dy;if(x<0||y<0||x>8||y>8||a[y*9+x]!==w)return n;n++}}
+ const len=(i,w)=>D.map(([dx,dy])=>1+run(i,w,dx,dy)+run(i,w,-dx,-dy));
+ const val=(i,w)=>len(i,w).reduce((s,n)=>s+(n>=5?100000:Math.pow(12,n)),0);
+ function place(i,w){a[i]=w;const b=g.children[i];b.textContent=w===1?'●':'○';b.style.color=w===1?'#7ee0d0':'#ffc247';
+  if(len(i,w).some(n=>n>=5)){end=true;m.textContent=w===1?'승리!':'AI 승리'}else if(a.every(Boolean)){end=true;m.textContent='무승부'}}
+ function click(i){if(end||a[i])return;place(i,1);if(end)return;let best=-1,bi=0;a.forEach((v,j)=>{if(v)return;const s=val(j,2)*1.1+val(j,1)+8-Math.abs(j%9-4)-Math.abs((j/9|0)-4);if(s>best){best=s;bi=j}});place(bi,2)}
+ function reset(){a=Array(81).fill(0);end=false;g.innerHTML='';m.textContent='5개를 먼저 이으면 승리 (당신 ●)';for(let i=0;i<81;i++){const b=document.createElement('button');b.style.cssText='width:34px;height:34px;padding:0;background:#262947;font-size:22px';b.onclick=()=>click(i);g.appendChild(b)}}
+ document.getElementById('r').onclick=reset;reset();
+}
+function gReact(){
+ document.body.innerHTML='<div>초록색이 되면 바로 누르세요 (5회 평균)</div><button id=b style="width:300px;height:260px;font-size:22px">시작</button>';
+ const b=document.getElementById('b');let st=0,t,h,l=[];
+ b.onpointerdown=()=>{if(st===0||st===3){if(st===3||l.length>=5)l=[];wait()}else if(st===1){clearTimeout(h);st=0;b.style.background='';b.textContent='너무 빨라요! 다시 누르기'}else{l.push(performance.now()-t|0);b.style.background='';
+   if(l.length>=5){st=3;b.textContent='평균 '+(l.reduce((x,y)=>x+y)/5|0)+'ms · 다시하기'}else{st=0;b.textContent=l[l.length-1]+'ms ('+l.length+'/5) 계속'}}};
+ function wait(){st=1;b.style.background='#e0605a';b.textContent='기다려…';h=setTimeout(()=>{st=2;t=performance.now();b.style.background='#4fd18b';b.textContent='지금!'},1000+Math.random()*2500)}
+}
+function gDungeon(){
+ document.body.innerHTML='<h3 style=margin:0>10층 던전</h3><div id=s></div><div id=l style="max-width:320px;min-height:80px"></div><div id=c style="display:flex;gap:8px"></div>';
+ const s=document.getElementById('s'),l=document.getElementById('l'),c=document.getElementById('c');let hp,atk,pot,f,mon;
+ const R=n=>Math.random()*n|0;
+ function btn(t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;c.appendChild(b)}
+ function show(msg){s.textContent=f+'층 · 체력 '+Math.max(0,hp)+' · 공격 '+atk+' · 물약 '+pot;l.textContent=msg;c.innerHTML='';
+  if(hp<=0){l.textContent=msg+' 쓰러졌습니다.';btn('다시',start)}else if(mon){btn('공격',()=>turn(false));btn('방어',()=>turn(true));if(pot)btn('물약',()=>{pot--;hp=Math.min(60,hp+25);show('체력을 회복했습니다.')})}
+  else if(f>=10)  {l.textContent=msg+' 던전을 정복했습니다!';btn('다시',start)}else btn('다음 층으로',next)}
+ function next(){f++;mon={n:f===10?'용':['슬라임','박쥐','해골','오크'][R(4)],hp:f===10?60:10+f*3,a:f===10?12:3+f};show(mon.n+' 출현! (체력 '+mon.hp+')')}
+ function turn(def){let msg='';if(!def){const d=atk+R(5);mon.hp-=d;msg=d+' 피해. '}
+  if(mon.hp<=0){msg+=mon.n+' 처치! ';mon=null;atk+=2;if(R(2)){pot++;msg+='물약 획득.'}return show(msg)}
+  let d=mon.a+R(4);if(def){d=d/4|0;atk+=1;msg+='방어하며 빈틈을 읽었습니다(공격+1). '}hp-=d;show(msg+mon.n+'의 반격 '+d+'. (적 체력 '+mon.hp+')')}
+ function start(){hp=60;atk=7;pot=2;f=0;mon=null;show('10층의 용을 물리치세요.')}start();
+}
+/* 화면이 커지면 기본 게임도 같이 확대 */
+function fitScreen(){const f=()=>document.body.style.transform='scale('+Math.max(1,Math.min(innerWidth/400,innerHeight/540))+')';addEventListener('resize',f);f()}
+const BUILTIN=[
+ ['dodge','별똥별 피하기','액션',gDodge,'쏟아지는 별똥별을 피해 오래 살아남는 게임입니다.'],
+ ['brick','네온 벽돌깨기','아케이드',gBrick,'패들로 공을 받아 벽돌 48개를 모두 깨세요.'],
+ ['n2048','2048','퍼즐',g2048,'같은 숫자를 합쳐 2048을 만드는 퍼즐입니다.'],
+ ['omok','AI 오목','전략',gTactic,'컴퓨터와 겨루는 9×9 오목입니다.'],
+ ['react','반응속도 측정','캐주얼',gReact,'다섯 번의 평균 반응속도를 잽니다.'],
+ ['dungeon','10층 던전','RPG',gDungeon,'공격, 방어, 물약을 골라 10층의 용을 쓰러뜨리세요.']
+].map(([id,title,genre,fn,desc])=>({id:'base-'+id,title,genre,desc,tool:'Claude',owner:null,at:0,
+ html:'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><style>'+BASE_CSS+'html{overflow:hidden}</style><body><script>('+fn.toString()+')();('+fitScreen.toString()+')()<\/script>'}));
+const GENRES=['액션','아케이드','퍼즐','전략','RPG','어드벤처','시뮬레이션','스포츠·레이싱','리듬','캐주얼','기타'];
+const CRIT=[['fun','재미'],['art','그래픽'],['orig','독창성'],['done','완성도']];
+const MAX_CHARS=600000,CHUNK=50000;
+const $=s=>document.querySelector(s),main=$('#main');
+function h(tag,attr,...kids){const e=document.createElement(tag);for(const k in attr||{}){const v=attr[k];if(k.startsWith('on'))e[k]=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}e.append(...kids.flat().filter(x=>x!=null&&x!==false));return e}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,4000)}
+
+/* ---------- 저장소: 공유 DB 또는 이 브라우저 ---------- */
+let data={uploads:{},players:{}},me='local',store,canWrite=true,shared=false,ready=false,userApi=null,names={};
+function localStore(){
+ let mem={};const get=k=>{try{const v=localStorage.getItem('aiga:'+k);return v?JSON.parse(v):mem[k]}catch(e){return mem[k]}};
+ const put=(k,v)=>{mem[k]=v;try{v===undefined?localStorage.removeItem('aiga:'+k):localStorage.setItem('aiga:'+k,JSON.stringify(v))}catch(e){if(v!==undefined)toast('브라우저 저장 공간이 부족해 새로고침하면 사라질 수 있습니다.')}};
+ const load=()=>{for(const c of ['uploads','players']){const d=get(c);data[c]=d?{local:d}:{}}};
+ load();ready=true;
+ return{async mutate(c,fn){const d=get(c)||{};const n=JSON.parse(JSON.stringify(d));fn(n);put(c,n);load();render(true)},
+  async putChunk(k,s){put('code:'+k,s)},async getChunk(o,k){return get('code:'+k)},async delChunk(k){put('code:'+k,undefined)}}
+}
+function dbStore(db){
+ let queue=Promise.resolve();const got={};
+ for(const c of ['uploads','players'])db.collection(c).onSnapshot(s=>{data[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));got[c]=1;ready=!!(got.uploads&&got.players);resolveNames();render(true)},()=>{toast('공유 데이터를 불러오지 못했습니다.')});
+ return{
+  mutate(c,fn){const job=queue.then(async()=>{const ref=db.doc(c+'/'+me);const s=await ref.get();const n=s.exists?JSON.parse(JSON.stringify(s.data())):{};fn(n);await ref.set(n)});queue=job.catch(()=>{});return job},
+  putChunk:(k,s)=>db.doc('uploads/'+me+'/code/'+k).set({s}),
+  async getChunk(o,k){const d=await db.doc('uploads/'+o+'/code/'+k).get();return d.exists?d.data().s:undefined},
+  delChunk:k=>db.doc('uploads/'+me+'/code/'+k).delete()}
+}
+/* Firebase: GitHub Pages 같은 일반 호스팅에서 모든 방문자가 공유 */
+let fbMode=false,isAdmin=false,fire=null;
+const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+async function startFirebase(cfg){
+ if(!window.firebase)for(const m of ['app','auth','firestore'])await loadScript(`https://www.gstatic.com/firebasejs/10.12.2/firebase-${m}-compat.js`);
+ firebase.initializeApp(cfg.firebase);fire=firebase.firestore();const auth=firebase.auth();
+ fbMode=true;me='guest';canWrite=false;ready=false;data={uploads:{},players:{},approved:{}};
+ const got={};
+ for(const c of ['uploads','players','approved'])fire.collection(c).onSnapshot(s=>{data[c]=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));got[c]=1;ready=!!(got.uploads&&got.players&&got.approved);render(true)},()=>toast('공유 데이터를 불러오지 못했습니다. Firebase 규칙을 확인해 주세요.'));
+ let queue=Promise.resolve();
+ const part=(owner,k)=>{const i=k.lastIndexOf('_');return fire.doc(`uploads/${owner}/code/${k.slice(0,i)}/parts/${k.slice(i+1)}`)};
+ store={
+  mutate(c,fn){const job=queue.then(async()=>{const ref=fire.doc(c+'/'+me);const s=await ref.get();const n=s.exists?JSON.parse(JSON.stringify(s.data())):{};fn(n);await ref.set(n)});queue=job.catch(()=>{});return job},
+  putChunk:(k,s)=>part(me,k).set({s}),
+  async getChunk(o,k){const d=await part(o,k).get();return d.exists?d.data().s:undefined},
+  delChunk:(k,o)=>part(o||me,k).delete()};
+ auth.onAuthStateChanged(u=>{me=u?u.uid:'guest';canWrite=!!u;isAdmin=!!u&&u.uid===cfg.adminUid;
+  const btn=h('button',{type:'button',onclick:()=>u?auth.signOut():auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(()=>toast('로그인하지 못했습니다. 팝업 차단과 승인된 도메인을 확인해 주세요.'))},u?'로그아웃':'Google 로그인');
+  $('#account').replaceChildren(btn);
+  $('#notice').replaceChildren(h('div',{class:'note'},u?'내 사용자 ID: '+u.uid+(isAdmin?' (관리자)':''):'플레이는 누구나 할 수 있습니다. 게임 올리기와 평점은 로그인이 필요합니다.'));
+  shown='';render()});
+}
+async function removeGame(g){
+ if(fbMode)await fire.doc('approved/'+g.id).delete();
+ if(g.owner===me)await store.mutate('uploads',d=>{delete(d.games||{})[g.key]});
+ else{const ref=fire.doc('uploads/'+g.owner);const s=await ref.get();if(s.exists){const n=JSON.parse(JSON.stringify(s.data()));delete(n.games||{})[g.key];await ref.set(n)}}
+ for(let i=0;i<g.parts;i++)await store.delChunk(g.key+'_'+i,g.owner)}
+function moderation(g){
+ if(!fbMode||!g.owner)return null;const box=h('div',{class:'chips'});
+ if(g.pending)box.append(h('span',{class:'mute'},'승인 대기 중: 올린 사람과 관리자에게만 목록에 보입니다.'));
+ if(isAdmin&&g.pending)box.append(h('button',{class:'primary',onclick:async()=>{const m=data.uploads[g.owner].games[g.key];try{await fire.doc('approved/'+g.id).set(m);toast('승인했습니다.');location.hash='home'}catch(e){toast('승인하지 못했습니다.')}}},'승인하고 공개'));
+ if(canWrite&&g.owner!==me&&!isAdmin)box.append(h('button',{onclick:async e=>{e.target.disabled=true;try{await fire.doc('reports/'+me+'_'+g.id).set({game:g.id,title:g.title,at:Date.now()});toast('신고를 접수했습니다.')}catch(x){toast('이미 신고했거나 접수하지 못했습니다.')}}},'신고'));
+ return box}
+async function resolveNames(){if(!userApi)return;const ids=[...new Set([...Object.keys(data.uploads),...Object.keys(data.players)])];if(!ids.length)return;
+ const p=await userApi.profiles(ids);let ch=false;for(const i of ids){const n=p[i]&&p[i].name||'';if(names[i]!==n){names[i]=n;ch=true}}if(ch)render(true)}
+const nameOf=id=>names[id]||(id===me?'나':fbMode?'플레이어 '+id.slice(0,4):'익명 사용자');
+
+/* ---------- 집계 ---------- */
+let repoGames=[];
+async function loadRepoGames(){
+ try{const r=await fetch('games/games.json',{cache:'no-cache'});if(!r.ok)return;
+  repoGames=(await r.json()).filter(g=>g&&/^[\w-]+$/.test(g.id)&&typeof g.title==='string'&&/^games\/[^?#]+\.html?$/.test(g.file)&&!g.file.includes('..'))
+   .map(g=>({id:'repo-'+g.id,title:g.title,genre:GENRES.includes(g.genre)?g.genre:'기타',desc:String(g.desc||''),tool:String(g.tool||''),owner:null,at:Date.parse(g.date)||1,url:g.file,prompt:String(g.prompt||''),notes:String(g.notes||'')}));
+  shown='';render()}catch(e){console.warn('games/games.json 을 읽지 못했습니다.',e)}
+}
+/* GitHub 파일 주소를 원본 주소로 바꾼다. GitHub 밖의 주소는 받지 않는다 */
+function rawUrl(v){try{const u=new URL(v.trim());if(u.protocol!=='https:')return null;
+ if(u.hostname==='raw.githubusercontent.com')return u.href;
+ const m=u.hostname==='github.com'&&u.pathname.match(/^\/([^/]+)\/([^/]+)\/blob\/(.+\.html?)$/i);
+ return m?`https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`:null}catch(e){return null}}
+function entries(){const out=[];for(const [owner,doc] of Object.entries(data.uploads))for(const [key,g] of Object.entries(doc.games||{})){
+  const ok=fbMode&&data.approved[owner+'~'+key];if(fbMode&&!ok&&!isAdmin&&owner!==me)continue;out.push([owner,key,ok||g,fbMode&&!ok])}
+ return out}
+function allGames(){const list=[...BUILTIN,...repoGames];for(const [owner,id,g,pending] of entries()){
+  if(!g||typeof g.title!=='string')continue;list.push({pending,id:owner+'~'+id,key:id,owner,title:g.title,genre:GENRES.includes(g.genre)?g.genre:'기타',desc:String(g.desc||''),tool:String(g.tool||''),at:+g.at||0,prompt:String(g.prompt||''),notes:String(g.notes||''),parts:Math.min(+g.parts||0,20)})}
+ return list}
+const valid=r=>r&&CRIT.every(([k])=>Number.isInteger(r[k])&&r[k]>=1&&r[k]<=5);
+function stats(id){const rs=[];let plays=0;for(const [uid,d] of Object.entries(data.players)){const r=d.ratings&&d.ratings[id];if(valid(r))rs.push({uid,...r});plays+=+(d.plays&&d.plays[id])||0}
+ const n=rs.length,avg={};CRIT.forEach(([k])=>avg[k]=n?rs.reduce((s,r)=>s+r[k],0)/n:0);const total=n?CRIT.reduce((s,[k])=>s+avg[k],0)/4:0;return{rs,n,avg,total,plays}}
+/* 평가 수가 적은 게임이 한 표로 1위가 되지 않도록 3점짜리 2표를 더해 정렬 */
+const weighted=(v,n)=>n?(v*n+6)/(n+2):0;
+
+/* ---------- 화면 ---------- */
+function hue(s){let n=0;for(const c of s)n=(n*31+c.codePointAt(0))>>>0;return n}
+/* 커버: 기본 게임은 전용 그림, 업로드 게임은 제목 첫 글자 */
+const R=(x,y,w,h,f)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${f}"/>`;
+const C=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const COVERS={
+ 'base-dodge':['#14213d',[[30,20],[70,44],[118,16],[136,54]].map(([x,y])=>`<path d="M${x} ${y}l14-22" stroke="#ffc247" stroke-width="3" opacity=".4"/>`+C(x,y,6,'#ffc247')).join('')+R(72,66,14,14,'#7ee0d0')],
+ 'base-brick':['#1b1538',['#ff6b8a','#ffb454','#5ad1a0'].map((f,j)=>[0,1,2,3,4,5].map(i=>R(17+i*22,14+j*11,19,8,f)).join('')).join('')+C(88,58,4,'#fff')+R(62,74,38,5,'#fff')],
+ 'base-n2048':['#2b2118',[[44,9,'#f2c572','2'],[82,9,'#ee9b55','4'],[44,47,'#e8704a','8'],[82,47,'#d9a520','16']].map(([x,y,f,t])=>R(x,y,34,34,f)+`<text x="${x+17}" y="${y+23}" text-anchor="middle" font-size="16" font-weight="700" fill="#2b2118" font-family="sans-serif">${t}</text>`).join('')],
+ 'base-omok':['#0f3a36',[15,30,45,60,75].map(y=>R(35,y,90,1,'#4f8a80')).join('')+[35,53,71,89,107,125].map(x=>R(x,15,1,61,'#4f8a80')).join('')+C(53,60,6,'#fff')+C(71,45,6,'#fff')+C(89,30,6,'#fff')+C(71,30,6,'#08100f')+C(89,45,6,'#08100f')],
+ 'base-react':['#10331f',C(80,45,32,'#1f6b40')+C(80,45,22,'#35a866')+`<path d="M85 22L68 49h11l-4 19 18-28H82z" fill="#fff"/>`],
+ 'base-dungeon':['#241a2e',R(55,26,50,64,'#4a3a5c')+`<path d="M66 90V52a14 14 0 0128 0v38z" fill="#0d0912"/>`+C(38,40,5,'#ffb454')+C(122,40,5,'#ffb454')+R(36,46,4,18,'#7a6a8c')+R(120,46,4,18,'#7a6a8c')]
+};
+function art(g){const t=document.createElement('template');const c=COVERS[g.id];let bg,body;
+ if(c){[bg,body]=c}else{const H=hue(g.id+g.title)%360;bg=`hsl(${H},42%,22%)`;body=C(134,16,44,`hsl(${H},48%,32%)`)+C(20,86,30,`hsl(${H},48%,28%)`)}
+ t.innerHTML=`<svg class="art" viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="160" height="90" fill="${bg}"/>${body}</svg>`;
+ const svg=t.content.firstChild;
+ if(!c){const x=document.createElementNS('http://www.w3.org/2000/svg','text');for(const [k,v] of Object.entries({x:80,y:57,'text-anchor':'middle','font-size':34,'font-weight':700,fill:'#fff'}))x.setAttribute(k,v);x.textContent=[...g.title.trim()][0]||'?';svg.appendChild(x)}
+ return svg}
+const scoreText=st=>st.n?'★ '+st.total.toFixed(1)+' ('+st.n+')':'평가 대기';
+function card(g){const st=stats(g.id);return h('a',{class:'cart',href:'#game-'+g.id},art(g),h('div',{},h('b',{},g.title),h('span',{class:'mute'},g.genre+' · '+(g.tool||'AI')+' 제작'),(g.prompt||g.notes)&&h('span',{class:'open'},'제작 과정 공개'),g.pending&&h('span',{class:'open'},'승인 대기'),h('p',{},h('span',{class:'score'},scoreText(st)),h('span',{class:'mute'},'플레이 '+st.plays))))}
+let filter={genre:'전체',q:'',sort:'new'},rankBy='total',rankGenre='전체';
+const chips=(cur,set)=>h('div',{class:'chips'},['전체',...GENRES].map(g=>h('button',{'aria-pressed':String(g===cur),onclick:()=>{set(g);render()}},g)));
+function home(){
+ const all=allGames(),grid=h('div',{class:'grid'});
+ const score=g=>{const s=stats(g.id);return weighted(s.total,s.n)};
+ const top=all.filter(g=>!g.pending).sort((a,b)=>score(b)-score(a))[0],ts=stats(top.id);
+ const hero=h('section',{class:'hero'},art(top),h('div',{},h('span',{class:'tag'},ts.n?'평점 1위':'추천 게임'),h('h1',{},top.title),h('p',{},top.desc),h('p',{class:'mute'},top.genre+' · '+(top.tool||'AI')+' 제작 · '+scoreText(ts)),h('a',{class:'btn primary',href:'#game-'+top.id},'플레이하기')));
+ const side=h('aside',{class:'side','aria-label':'장르'},h('h2',{},'장르'),['전체',...GENRES].map(x=>h('button',{'aria-pressed':String(x===filter.genre),onclick:()=>{filter.genre=x;render()}},h('span',{},x),h('span',{},String(x==='전체'?all.length:all.filter(g=>g.genre===x).length)))));
+ const fill=()=>{let l=all.filter(g=>(filter.genre==='전체'||g.genre===filter.genre)&&(g.title+' '+g.desc+' '+g.tool).toLowerCase().includes(filter.q.toLowerCase()));
+  const key={new:g=>g.at,top:score,hot:g=>stats(g.id).plays}[filter.sort];l.sort((a,b)=>key(b)-key(a));
+  grid.replaceChildren(...(l.length?l.map(card):[h('p',{},'조건에 맞는 게임이 없습니다. ',h('a',{href:'#upload'},'게임을 올려 보세요.'))]))};
+ const q=h('input',{id:'q',type:'search',placeholder:'게임 이름, 설명, AI 도구 검색','aria-label':'검색',value:filter.q,oninput:e=>{filter.q=e.target.value;fill()}});
+ const sel=h('select',{id:'sort','aria-label':'정렬',onchange:e=>{filter.sort=e.target.value;fill()}},[['new','최신순'],['top','평점순'],['hot','인기순']].map(([v,t])=>h('option',{value:v,selected:filter.sort===v},t)));
+ fill();return[hero,h('div',{class:'store'},side,h('section',{},h('div',{class:'tools'},q,sel),grid))]}
+function rank(){
+ const val=s=>rankBy==='plays'?s.plays:rankBy==='total'?s.total:s.avg[rankBy];
+ const l=allGames().filter(g=>rankGenre==='전체'||g.genre===rankGenre).map(g=>({g,s:stats(g.id)})).filter(x=>rankBy==='plays'?x.s.plays:x.s.n)
+  .sort((a,b)=>rankBy==='plays'?b.s.plays-a.s.plays:weighted(val(b.s),b.s.n)-weighted(val(a.s),a.s.n)||b.s.n-a.s.n);
+ return[h('h1',{},'랭킹'),h('div',{class:'chips'},[['total','종합'],...CRIT,['plays','플레이 수']].map(([k,t])=>h('button',{'aria-pressed':String(k===rankBy),onclick:()=>{rankBy=k;render()}},t))),chips(rankGenre,g=>rankGenre=g),
+  l.length?h('ol',{class:'rank'},l.map(({g,s},i)=>h('li',{},h('a',{href:'#game-'+g.id},h('span',{class:'no'},String(i+1)),art(g),h('span',{},h('b',{},g.title),h('br'),h('span',{class:'mute'},g.genre+' · 평가 '+s.n+'명')),h('span',{class:'score'},rankBy==='plays'?s.plays+'회':'★ '+val(s).toFixed(1)))))):h('p',{},'아직 순위에 오른 게임이 없습니다. 게임을 플레이하고 평점을 남기면 여기에 표시됩니다.'),
+  h('p',{class:'mute'},'평점 순위는 평가가 적은 게임이 과대평가되지 않도록 3점 2표를 더해 계산합니다. 표시 점수는 실제 평균입니다.')]}
+
+/* 게임 화면은 한 번 만들고, 데이터가 바뀌면 평점 영역만 갱신 */
+let page=null;
+/* 전체화면: 브라우저가 거부하면 창 가득 채우기로 대신한다 */
+const isBig=el=>document.fullscreenElement===el||el.classList.contains('max');
+function syncFull(){const el=$('.player');if(!el)return;el.querySelector('.fs').textContent=isBig(el)?'✕ 전체화면 종료':'⛶ 전체화면';const f=el.querySelector('iframe');if(f)f.focus()}
+async function toggleFull(el){
+ if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{})}
+ else if(el.classList.contains('max'))el.classList.remove('max');
+ else{try{await el.requestFullscreen()}catch(e){el.classList.add('max')}}
+ syncFull()}
+document.addEventListener('fullscreenchange',syncFull);
+addEventListener('keydown',e=>{const el=$('.player.max');if(e.key==='Escape'&&el){el.classList.remove('max');syncFull()}});
+function making(g){
+ if(!g.prompt&&!g.notes)return h('div',{class:'making'},h('h2',{},'제작 과정'),h('p',{class:'mute'},'만든 사람이 아직 제작 과정을 공개하지 않았습니다.'));
+ let box=null,copy=null;
+ if(g.prompt){box=h('pre',{},g.prompt);copy=h('button',{type:'button',onclick:async()=>{try{await navigator.clipboard.writeText(g.prompt);toast('프롬프트를 복사했습니다.')}catch(e){getSelection().selectAllChildren(box);toast('선택된 글을 직접 복사해 주세요.')}}},'프롬프트 복사')}
+ return h('div',{class:'making'},h('h2',{},'제작 과정'),h('p',{class:'mute'},'사용한 AI: '+(g.tool||'미기재')),box&&[h('h3',{},'프롬프트'),box,copy],g.notes&&[h('h3',{},'제작 메모'),h('p',{class:'memo'},g.notes)])}
+function gamePage(g){
+ const stage=h('div',{class:'stage'});
+ const start=h('button',{class:'primary',onclick:async()=>{start.disabled=true;start.textContent='불러오는 중…';
+   try{let src=g.html;if(!src&&g.url){const r=await fetch(g.url,{cache:'no-cache'});if(!r.ok)throw 0;src=await r.text()}if(!src){const parts=[];for(let i=0;i<g.parts;i++){const p=await store.getChunk(g.owner,g.key+'_'+i);if(typeof p!=='string')throw 0;parts.push(p)}src=parts.join('')}
+    const f=h('iframe',{sandbox:'allow-scripts allow-pointer-lock',title:g.title,allow:'fullscreen'});f.srcdoc=src;stage.replaceChildren(f);f.onload=()=>f.focus();
+    if(canWrite)store.mutate('players',d=>{d.plays=d.plays||{};d.plays[g.id]=(+d.plays[g.id]||0)+1}).catch(()=>{});
+   }catch(e){start.disabled=false;start.textContent='다시 시도';toast('게임 파일을 불러오지 못했습니다.')}}},'▶ 플레이');
+ stage.append(start);
+ const fs=h('button',{class:'fs',type:'button',onclick:()=>{toggleFull(player);if(!start.disabled&&start.isConnected)start.click()}},'⛶ 전체화면');
+ const player=h('div',{class:'player'},stage,h('div',{class:'controls'},fs));
+ const summary=h('div'),reviews=h('div');
+ const mine=(data.players[me]&&data.players[me].ratings&&data.players[me].ratings[g.id])||{};
+ let touched=false;const painters=[];
+ const pick={};CRIT.forEach(([k])=>pick[k]=+mine[k]||0);
+ const rows=CRIT.map(([k,t])=>{const bs=[1,2,3,4,5].map(n=>h('button',{type:'button','aria-label':t+' '+n+'점',onclick:()=>{touched=true;pick[k]=n;paint()}},'★'));const paint=()=>bs.forEach((b,i)=>b.classList.toggle('lit',i<pick[k]));painters.push(paint);paint();return h('div',{class:'rate'},h('span',{},t),h('span',{},bs))});
+ const com=h('textarea',{id:'com',rows:2,maxlength:200,placeholder:'한줄평 (선택)','aria-label':'한줄평'});com.value=mine.comment||'';
+ const save=h('button',{class:'primary',disabled:!canWrite,onclick:async()=>{if(CRIT.some(([k])=>!pick[k]))return toast('네 가지 항목의 별점을 모두 눌러 주세요.');save.disabled=true;
+   try{await store.mutate('players',d=>{d.ratings=d.ratings||{};d.ratings[g.id]={...pick,comment:com.value.trim(),at:Date.now()}});toast('평점을 저장했습니다.')}catch(e){toast('저장하지 못했습니다. 이 페이지에 쓰기 권한이 없을 수 있습니다.')}save.disabled=false}},'평점 저장');
+ let del=null;if(g.owner&&(g.owner===me||(fbMode&&isAdmin))){let armed=false;del=h('button',{onclick:async()=>{if(!armed){armed=true;del.textContent='한 번 더 누르면 삭제됩니다';return}
+   try{await removeGame(g);location.hash='home'}catch(e){toast('삭제하지 못했습니다.')}}},g.owner===me?'내 게임 삭제':'관리자 삭제')}
+ com.oninput=()=>touched=true;
+ const update=()=>{const saved=data.players[me]&&data.players[me].ratings&&data.players[me].ratings[g.id];if(saved&&!touched){CRIT.forEach(([k])=>pick[k]=+saved[k]||0);com.value=saved.comment||'';painters.forEach(f=>f())}
+  const s=stats(g.id);summary.replaceChildren(h('p',{},h('span',{class:'score'},scoreText(s)),h('span',{class:'mute'},'  플레이 '+s.plays)),...CRIT.map(([k,t])=>{const b=h('s');b.style.width=s.avg[k]*20+'%';return h('div',{class:'bar'},h('span',{},t),h('i',{},b),h('span',{},s.n?s.avg[k].toFixed(1):'-'))}));
+  const c=s.rs.filter(r=>r.comment).sort((a,b)=>b.at-a.at);reviews.replaceChildren(...(c.length?c.slice(0,50).map(r=>h('div',{class:'review'},h('b',{},nameOf(r.uid)),' ',h('span',{class:'score'},'★ '+(CRIT.reduce((x,[k])=>x+r[k],0)/4).toFixed(1)),h('p',{},String(r.comment)))):[h('p',{class:'mute'},'아직 한줄평이 없습니다.')]))};
+ update();
+ return{update,nodes:[h('h1',{},g.title),h('p',{class:'mute'},g.genre+' · '+(g.tool||'AI')+' 제작'+(g.owner?' · 올린 사람 '+nameOf(g.owner):g.url?' · 저장소 게임':' · 기본 제공')),
+  h('div',{class:'detail'},h('section',{},player,h('p',{},g.desc),moderation(g),del,making(g)),h('section',{class:'panel'},summary,h('h2',{},'내 평점'),rows,com,h('p',{},save),h('h2',{},'한줄평'),reviews))]}}
+
+function upload(){
+ const f=(label,el)=>h('label',{},label,el);
+ const title=h('input',{id:'t',maxlength:40,required:true}),genre=h('select',{id:'g'},GENRES.map(x=>h('option',{},x))),tool=h('input',{id:'tool',maxlength:40,placeholder:'예: Claude, ChatGPT, Gemini'}),desc=h('textarea',{id:'d',maxlength:300,rows:3}),
+  prompt=h('textarea',{id:'pr',maxlength:2000,rows:5,placeholder:'AI에게 어떻게 요청했는지 적어 주세요. 여러 번 요청했다면 순서대로 적으면 좋습니다.'}),notes=h('textarea',{id:'nt',maxlength:1000,rows:3,placeholder:'막혔던 점, 고친 방법, 팁'}),
+  file=h('input',{id:'f',type:'file',accept:'.html,.htm,text/html'}),code=h('textarea',{id:'c',rows:6,placeholder:'<!doctype html> …'});
+ const btn=h('button',{class:'primary',type:'submit',disabled:!canWrite},'게임 올리기');
+ const form=h('form',{class:'up',onsubmit:async e=>{e.preventDefault();
+   const src=file.files[0]?await file.files[0].text():code.value;
+   if(!title.value.trim())return toast('게임 이름을 입력해 주세요.');if(!src.trim())return toast('HTML 파일을 고르거나 코드를 붙여 넣어 주세요.');
+   if(src.length>MAX_CHARS)return toast('파일이 너무 큽니다. 60만 자 이하만 올릴 수 있습니다.');
+   btn.disabled=true;btn.textContent='올리는 중…';const key='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),parts=Math.ceil(src.length/CHUNK);
+   try{for(let i=0;i<parts;i++)await store.putChunk(key+'_'+i,src.slice(i*CHUNK,(i+1)*CHUNK));
+    await store.mutate('uploads',d=>{d.games=d.games||{};d.games[key]={title:title.value.trim(),genre:genre.value,tool:tool.value.trim(),desc:desc.value.trim(),prompt:prompt.value.trim(),notes:notes.value.trim(),at:Date.now(),parts}});
+    toast(fbMode?'올렸습니다. 관리자가 승인하면 모두에게 공개됩니다.':'게임을 올렸습니다.');location.hash='game-'+me+'~'+key;
+   }catch(err){btn.disabled=false;btn.textContent='게임 올리기';toast('올리지 못했습니다. 쓰기 권한이나 저장 용량을 확인해 주세요.')}}},
+  f('게임 이름',title),f('장르',genre),f('만든 AI 도구',tool),f('설명',desc),f('사용한 프롬프트 (선택, 모두에게 공개)',prompt),f('제작 과정 메모 (선택)',notes),f('게임 파일 (HTML 1개)',file),f('또는 코드 붙여넣기',code),btn);
+ const gh=h('input',{id:'gh',type:'url',placeholder:'https://github.com/아이디/저장소/blob/main/game.html'});
+ const ghBtn=h('button',{type:'button',onclick:async()=>{const u=rawUrl(gh.value);if(!u)return toast('GitHub의 .html 파일 주소를 입력해 주세요.');ghBtn.disabled=true;
+   try{const r=await fetch(u);if(!r.ok)throw 0;code.value=await r.text();file.value='';toast('가져왔습니다. 정보를 입력하고 게임 올리기를 눌러 주세요.')}catch(e){toast('가져오지 못했습니다. 공개 저장소의 파일인지 확인해 주세요.')}ghBtn.disabled=false}},'GitHub에서 가져오기');
+ if(!shared)form.prepend(f('GitHub 파일 주소 (선택)',gh),ghBtn);
+ return[h('h1',{},'게임 올리기'),fbMode&&!canWrite?h('div',{class:'note'},'게임을 올리려면 먼저 Google 로그인을 해 주세요.'):null,h('div',{class:'note'},'HTML, CSS, JavaScript와 이미지가 모두 들어 있는 HTML 파일 1개를 올려 주세요. AI에게 "외부 파일 없이 HTML 하나로 만들어 줘"라고 요청하면 됩니다. 게임 안의 자체 저장 기능(localStorage)은 보안을 위해 동작하지 않습니다.'),h('p'),form]}
+
+let shown='';
+function render(fromData){
+ const route=location.hash.slice(1)||'home';
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+route?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(fromData&&route===shown){if(route==='upload')return;if(page){page.update();return}if(document.activeElement&&document.activeElement.id==='q')return}
+ page=null;shown=route;
+ if(route.startsWith('game-')){const g=allGames().find(x=>x.id===route.slice(5));
+  if(!g){shown='';main.replaceChildren(h('p',{},ready?'게임을 찾을 수 없습니다.':'불러오는 중…'));return}
+  page=gamePage(g);main.replaceChildren(...page.nodes);return}
+ main.replaceChildren(...(route==='rank'?rank():route==='upload'?upload():home()).filter(Boolean))
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+async function boot(){
+ const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
+ store={getChunk:async()=>undefined,mutate:async()=>{throw 0},putChunk:async()=>{throw 0}};canWrite=false;render();
+ const [db,user]=await Promise.all([use('db'),use('user')]);
+ const id=user?await user.id():null;
+ if(db&&id){me=id;userApi=user;shared=true;canWrite=(await user.can('data.write'))!==false;store=dbStore(db);
+  if(!canWrite)$('#notice').append(h('div',{class:'note'},'보기 전용입니다. 플레이는 가능하지만 업로드와 평점은 쓰기 권한이 필요합니다.'))}
+ else if(window.AICORE_CONFIG&&window.AICORE_CONFIG.firebase){try{await startFirebase(window.AICORE_CONFIG)}catch(e){console.error(e);$('#notice').append(h('div',{class:'note'},'Firebase에 연결하지 못했습니다. config.js를 확인해 주세요. 지금은 플레이만 가능합니다.'))}}
+ else{canWrite=true;store=localStore();$('#notice').append(h('div',{class:'note'},'지금은 올린 게임과 평점이 이 브라우저에만 저장되며 다른 사람에게 보이지 않습니다.'))}
+ shown='';render();
+}
+boot().then(()=>{if(!shared)loadRepoGames()});
+</script>
+</body></html>

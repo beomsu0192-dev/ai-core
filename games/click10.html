@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#10111f;color:#eef;font:18px sans-serif}button{width:200px;height:200px;border-radius:50%;border:0;background:#35d6ff;font-size:24px;cursor:pointer;touch-action:manipulation}</style>
+<div id="s">버튼을 누르면 시작합니다</div>
+<button id="b">클릭!</button>
+<script>
+let n=0,run=false,lock=false;
+b.onclick=()=>{if(lock)return;if(!run){run=true;n=0;setTimeout(()=>{run=false;lock=true;s.textContent='결과: '+n+'번';setTimeout(()=>lock=false,1500)},10000)}n++;s.textContent=n+'번'};
+</script>
+</html>
